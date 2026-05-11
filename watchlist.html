@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Watchlist — Ben's Watchlist</title>
+  <meta name="description" content="The full watchlist: filterable movies and TV shows with ratings, genres, and recommendations." />
+
+  <!-- Favicon (inline SVG — gold rounded square with play triangle, matches site brand mark) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%23f0c674'/><stop offset='100%25' stop-color='%23a8782e'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='url(%23g)'/><path d='M11 8L23 16L11 24Z' fill='%231a1408'/></svg>" />
+  <meta name="theme-color" content="#d4a24c" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ben's Watchlist" />
+  <meta property="og:title" content="The Watchlist — Ben's Watchlist" />
+  <meta property="og:description" content="Filterable movies and TV shows with ratings, genres, and personal recommendations." />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="The Watchlist" />
+  <meta name="twitter:description" content="Filterable movies and TV shows with ratings and recommendations." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=14" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">▶</span>
+        <span class="brand-text">Ben's <em>Watchlist</em></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="Primary">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="watchlist.html" class="nav-link active" aria-current="page">Watchlist</a>
+        <a href="picks.html" class="nav-link">Pop Culture Picks</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-spotlight"></div>
+        <div class="hero-glow glow-a"></div>
+        <div class="hero-glow glow-b"></div>
+        <div class="hero-grid"></div>
+      </div>
+      <div class="container page-hero-inner">
+        <span class="eyebrow reveal">The Collection</span>
+        <h1 class="page-title reveal">The <span class="text-accent">Watchlist</span></h1>
+        <p class="page-sub reveal">
+          Every movie and show I'd actually recommend — filter by type or genre and find something
+          for tonight.
+        </p>
+      </div>
+    </section>
+
+    <!-- FILTER BAR -->
+    <section class="section section-tight" id="filter-section">
+      <div class="container">
+        <div class="search-wrap reveal">
+          <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" />
+            <line x1="13.5" y1="13.5" x2="18" y2="18" />
+          </svg>
+          <input
+            type="search"
+            id="watchlistSearch"
+            class="search-input"
+            placeholder="Search titles…"
+            aria-label="Search the watchlist by title"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="filter-bar reveal" role="toolbar" aria-label="Filter watchlist">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="movie">Movies</button>
+          <button class="filter-btn" data-filter="tv">TV Shows</button>
+          <button class="filter-btn" data-filter="comedy">Comedy</button>
+          <button class="filter-btn" data-filter="action">Action</button>
+          <button class="filter-btn" data-filter="scifi">Sci-Fi</button>
+          <button class="filter-btn" data-filter="drama">Drama</button>
+          <button class="filter-btn" data-filter="fantasy">Fantasy</button>
+          <button class="filter-btn" data-filter="horror">Horror</button>
+          <button class="filter-btn" data-filter="animation">Animation</button>
+          <button class="filter-btn" data-filter="superhero">Superhero</button>
+          <button class="filter-btn" data-filter="comfort">Comfort Shows</button>
+          <button class="filter-btn" data-filter="nostalgia">Nostalgia Picks</button>
+        </div>
+
+        <p class="result-count" id="resultCount" aria-live="polite"></p>
+
+        <!-- WATCHLIST GRID -->
+        <div class="card-grid" id="watchlistGrid">
+
+          <!-- The Dark Knight -->
+          <article class="pick-card reveal" data-tags="movie action superhero mood-intense mood-big mood-superhero mood-hype">
+            <div class="pick-card-glow" aria-hidden="true"></div>
+            <div class="pick-card-head">
+              <span class="type-tag">Movie</span>
+              <span class="rating">★★★★★</span>
+            </div>
+            <h3 class="pick-title">The Dark Knight</h3>
+            <div class="badges">
+              <span class="badge">Action</span>
+              <span class="badge">Superhero</span>
+              <span class="badge">Crime</span>
+            </div>
+            <p class="pick-desc">
+              A dark, intense superhero film with a great story, strong performances, and one of the
+              most memorable villains in modern movies.
+            </p>
+            <div class="best-for">
+              <span class="best-for-label">Best for</span>
+              <span class="best-for-text">A serious superhero movie night</span>
+            </div>
+          </article>
+
+          <!-- Stranger Things -->
+          <article class="pick-card reveal" data-tags="tv scifi nostalgia horror mood-nostalgic">
+            <div class="pick-card-glow" aria-hidden="true"></div>
+            <div class="pick-card-head">
+              <span class="type-tag">TV Show</span>
+              <span class="rating">★★★★⯨</span>
+            </div>
+            <h3 class="pick-title">Stranger Things</h3>
+            <div class="badges">
+              <span class="badge">Sci-Fi</span>
+              <span class="badge">Horror</span>
+              <span class="badge">Nostalgia</span>
+            </div>
+            <p class="pick-desc">
+              A fun mix of friendship, mystery, creepy moments, and throwback pop culture style.
+            </p>
+            <div class="best-for">
+              <span class="best-for-label">Best for</span>
+              <span class="best-for-text">Mystery, suspense, and 80s vibes</span>
+            </div>
+          </article>
+
+          <!-- The Office -->
+          <article class="pick-card reveal" data-tags="tv comedy comfort mood-comedy mood-comfort mood-easy">
+            <div class="pick-card-glow" aria-hidden="true"></div>
+            <div class="pick-card-head">
+              <span class="type-tag">TV Show</span>
+              <span class="rating">★★★★★</span>
+            </div>
+            <h3 class="pick-title">The Office</h3>
+            <div class="badges">
+              <span class="badge">Comedy</span>
+              <span class="badge">Comfort Show</span>
+              <span class="badge">Sitcom</span>
+            </div>
+            <p class="pick-desc">
+              A comfort show with awkward humor, memorable characters, and episodes that are easy to
+              watch again and again.
+            </p>
+            <div class="best-for">
+              <span class="best-for-label">Best for</span>
+              <span class="best-for-text">Easy laughs and rewatching</span>
+            </div>
+          </article>
+
+          <!-- Interstellar -->
+          <article class="pick-card reveal" data-tags="movie scifi drama mood-big mood-hype">
+            <div class="pick-card-glow" aria-hidden="true"></div>
+            <div class="pick-card-head">
+              <span class="type-tag">Movie</span>
+              <span class="rating">★★★★★</span>
+            </div>
+            <h3 class="pick-title">Interstellar</h3>
+            <div class="badges">
+              <span class="badge">Sci-Fi</span>
+              <span class="badge">Drama</span>
+              <span class="badge">Epic</span>
+            </div>
+            <p class="pick-desc">
+              A sweeping, emotional space epic with stunning visuals, a haunting score, and big
+              ideas about love, time, and what we leave behind.
+            </p>
+            <div class="best-for">
+              <span class="best-for-label">Best for</span>
+              <span class="best-for-text">A cinematic, big-screen night in</span>
+            </div>
+          </article>
+
+          <!-- Step Brothers -->
+          <article class="pick-card reveal" data-tags="movie comedy mood-comedy mood-comfort">
+            <div class="pick-card-glow" aria-hidden="true"></div>
+            <div class="pick-card-head">
+              <span class="type-tag">Movie</span>
+              <span class="rating">★★★★½</span>
+            </div>
+            <h3 class="pick-title">Step Brothers</h3>
+            <div class="badges">
+              <span class="badge">Comedy</span>
+              <span class="badge">Rewatch</span>
+              <span class="badge">Movie Night</span>
+            </div>
+            <p class="pick-desc">
+              An endlessly quotable comedy that somehow gets funnier on the fifth watch. Pure dumb
+              fun, done with absolute commitment.
+            </p>
+            <div class="best-for">
+              <span class="best-for-label">Best for</span>
+              <span class="best-for-text">A no-stakes, all-laughs movie night</span>
+            </div>
+          </article>
+
+          <!-- Parks and Recreation -->
+          <article class="pick-card reveal" data-tags="tv comedy comfort mood-comedy mood-comfort mood-easy">
+            <div class="pick-card-glow" aria-hidden="true"></div>
+            <div class="pick-card-head">
+              <span class="type-tag">TV Show</span>
+              <span class="rating">★★★★★</span>
+            </div>
+            <h3 class="pick-title">Parks and Recreation</h3>
+            <div class="badges">
+              <span class="badge">Comedy</span>
+              <span class="badge">Comfort Show</span>
+              <span class="badge">Sitcom</span>
+            </div>
+            <p class="pick-desc">
+              Warm, optimistic, and packed with characters you actually root for. The kind of show
+              that just makes your day a little better.
+            </p>
+            <div class="best-for">
+              <span class="best-for-label">Best for</span>
+              <span class="best-for-text">Background watching and good vibes</span>
+            </div>
+          </article>
+
+          <!-- Breaking Bad -->
+          <article class="pick-card reveal" data-tags="tv drama mood-intense mood-hype">
+            <div class="pick-card-glow" aria-hidden="true"></div>
+            <div class="pick-card-head">
+              <span class="type-tag">TV Show</span>
+              <span class="rating">★★★★★</span>
+            </div>
+            <h3 class="pick-title">Breaking Bad</h3>
+            <div class="badges">
+              <span class="badge">Drama</span>
+              <span class="badge">Crime</span>
+              <span class="badge">Prestige</span>
+            </div>
+            <p class="pick-desc">
+              A masterclass in tension, character, and consequence — one of the most consistently
+              gripping shows ever made.
+            </p>
+            <div class="best-for">
+              <span class="best-for-label">Best for</span>
+              <span class="best-for-text">A focused, all-in binge</span>
+            </div>
+          </article>
+
+          <!-- Spider-Man: Into the Spider-Verse -->
+          <article class="pick-card reveal" data-tags="movie action superhero animation mood-big mood-superhero">
+            <div class="pick-card-glow" aria-hidden="true"></div>
+            <div class="pick-card-head">
+              <span class="type-tag">Movie</span>
+              <span class="rating">★★★★★</span>
+            </div>
+            <h3 class="pick-title">Spider-Man: Into the Spider-Verse</h3>
+            <div class="badges">
+              <span class="badge">Action</span>
+              <span class="badge">Superhero</span>
+              <span class="badge">Animation</span>
+            </div>
+            <p class="pick-desc">
+              A visual and emotional knockout. Reinvents what an animated superhero movie can look
+              and feel like.
+            </p>
+            <div class="best-for">
+              <span class="best-for-label">Best for</span>
+              <span class="best-for-text">A bold, stylish watch with anyone</span>
+            </div>
+          </article>
+
+          <!-- Avengers: Infinity War -->
+          <article class="pick-card reveal" data-tags="movie action superhero mood-big mood-superhero">
+            <div class="pick-card-glow" aria-hidden="true"></div>
+            <div class="pick-card-head">
+              <span class="type-tag">Movie</span>
+              <span class="rating">★★★★½</span>
+            </div>
+            <h3 class="pick-title">Avengers: Infinity War</h3>
+            <div class="badges">
+              <span class="badge">Action</span>
+              <span class="badge">Superhero</span>
+              <span class="badge">Blockbuster</span>
+            </div>
+            <p class="pick-desc">
+              The big swing that paid off — a crossover spectacle with real stakes and one of the
+              gutsiest endings of any blockbuster.
+            </p>
+            <div class="best-for">
+              <span class="best-for-label">Best for</span>
+              <span class="best-for-text">A loud, popcorn-fueled movie night</span>
+            </div>
+          </article>
+
+          <!-- Game of Thrones -->
+          <article class="pick-card reveal" data-tags="tv fantasy drama mood-intense mood-hype">
+            <div class="pick-card-glow" aria-hidden="true"></div>
+            <div class="pick-card-head">
+              <span class="type-tag">TV Show</span>
+              <span class="rating">★★★★½</span>
+            </div>
+            <h3 class="pick-title">Game of Thrones</h3>
+            <div class="badges">
+              <span class="badge">Fantasy</span>
+              <span class="badge">Drama</span>
+              <span class="badge">Epic</span>
+            </div>
+            <p class="pick-desc">
+              Sprawling, ruthless, and unforgettable for most of its run. Political intrigue and
+              dragons in one of the biggest TV swings ever attempted.
+            </p>
+            <div class="best-for">
+              <span class="best-for-label">Best for</span>
+              <span class="best-for-text">A long, immersive binge</span>
+            </div>
+          </article>
+
+          <!-- The Lord of the Rings Trilogy -->
+          <article class="pick-card reveal" data-tags="movie action fantasy mood-big mood-nostalgic mood-hype">
+            <div class="pick-card-glow" aria-hidden="true"></div>
+            <div class="pick-card-head">
+              <span class="type-tag">Movie</span>
+              <span class="rating">★★★★★</span>
+            </div>
+            <h3 class="pick-title">The Lord of the Rings Trilogy</h3>
+            <div class="badges">
+              <span class="badge">Fantasy</span>
+              <span class="badge">Action</span>
+              <span class="badge">Epic</span>
+            </div>
+            <p class="pick-desc">
+              The gold standard of fantasy filmmaking — practical effects, sweeping landscapes, and
+              a score that still gives chills. A cinematic feat front to back.
+            </p>
+            <div class="best-for">
+              <span class="best-for-label">Best for</span>
+              <span class="best-for-text">An all-day marathon weekend</span>
+            </div>
+          </article>
+
+          <!-- The Big Lebowski -->
+          <article class="pick-card reveal" data-tags="movie comedy mood-comedy mood-comfort mood-nostalgic">
+            <div class="pick-card-glow" aria-hidden="true"></div>
+            <div class="pick-card-head">
+              <span class="type-tag">Movie</span>
+              <span class="rating">★★★★½</span>
+            </div>
+            <h3 class="pick-title">The Big Lebowski</h3>
+            <div class="badges">
+              <span class="badge">Comedy</span>
+              <span class="badge">Cult Classic</span>
+              <span class="badge">Crime</span>
+            </div>
+            <p class="pick-desc">
+              A laid-back, endlessly quotable Coen brothers classic. Half stoner comedy, half noir
+              parody, all charm. The Dude abides.
+            </p>
+            <div class="best-for">
+              <span class="best-for-label">Best for</span>
+              <span class="best-for-text">A low-key night with a White Russian</span>
+            </div>
+          </article>
+
+          <!-- Severance -->
+          <article class="pick-card reveal" data-tags="tv scifi mood-intense mood-hype">
+            <div class="pick-card-glow" aria-hidden="true"></div>
+            <div class="pick-card-head">
+              <span class="type-tag">TV Show</span>
+              <span class="rating">★★★★★</span>
+            </div>
+            <h3 class="pick-title">Severance</h3>
+            <div class="badges">
+              <span class="badge">Sci-Fi</span>
+              <span class="badge">Mystery</span>
+              <span class="badge">Thriller</span>
+            </div>
+            <p class="pick-desc">
+              Sleek, eerie, and quietly brilliant. A workplace puzzle box that gets under your skin
+              and stays there — easily one of the smartest shows in years.
+            </p>
+            <div class="best-for">
+              <span class="best-for-label">Best for</span>
+              <span class="best-for-text">A slow burn that pays off</span>
+            </div>
+          </article>
+
+          <!-- The Other Guys -->
+          <article class="pick-card reveal" data-tags="movie comedy mood-comedy mood-comfort">
+            <div class="pick-card-glow" aria-hidden="true"></div>
+            <div class="pick-card-head">
+              <span class="type-tag">Movie</span>
+              <span class="rating">★★★★</span>
+            </div>
+            <h3 class="pick-title">The Other Guys</h3>
+            <div class="badges">
+              <span class="badge">Comedy</span>
+              <span class="badge">Buddy Cop</span>
+              <span class="badge">Rewatch</span>
+            </div>
+            <p class="pick-desc">
+              An underrated Ferrell-Wahlberg buddy cop comedy with more quotable lines per minute
+              than it has any right to. Funnier every time.
+            </p>
+            <div class="best-for">
+              <span class="best-for-label">Best for</span>
+              <span class="best-for-text">A quick laugh you've half-seen ten times</span>
+            </div>
+          </article>
+
+          <!-- Spirited Away -->
+          <article class="pick-card reveal" data-tags="movie fantasy animation mood-hype">
+            <div class="pick-card-glow" aria-hidden="true"></div>
+            <div class="pick-card-head">
+              <span class="type-tag">Movie</span>
+              <span class="rating">★★★★★</span>
+            </div>
+            <h3 class="pick-title">Spirited Away</h3>
+            <div class="badges">
+              <span class="badge">Animation</span>
+              <span class="badge">Fantasy</span>
+              <span class="badge">Studio Ghibli</span>
+            </div>
+            <p class="pick-desc">
+              A gorgeous, dreamlike masterpiece from Miyazaki. Quietly emotional, visually stunning,
+              and unlike anything else — animation at its absolute peak.
+            </p>
+            <div class="best-for">
+              <span class="best-for-label">Best for</span>
+              <span class="best-for-text">A calm, beautiful night in</span>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Empty state — shown when filter+search return zero matches -->
+        <div class="empty-state" id="emptyState" hidden>
+          <span class="empty-icon" aria-hidden="true">🎬</span>
+          <h3 class="empty-title">Nothing matches that yet</h3>
+          <p class="empty-text">
+            Try a different filter or search — or jump to
+            <a href="#vibe">Pick Your Vibe</a> for mood-based ideas.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PICK YOUR VIBE -->
+    <section class="section section-tight" id="vibe">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">Not Sure What to Watch?</span>
+          <h2 class="section-title">Pick Your Vibe</h2>
+          <p class="section-sub">Tell me the mood — I'll narrow the watchlist down for you.</p>
+        </header>
+
+        <div class="genre-shelf reveal">
+          <button class="genre-chip">Comedy Night</button>
+          <button class="genre-chip">Something Intense</button>
+          <button class="genre-chip">Comfort Rewatch</button>
+          <button class="genre-chip">Big Movie Night</button>
+          <button class="genre-chip">Nostalgic Pick</button>
+          <button class="genre-chip">Superhero Mood</button>
+          <button class="genre-chip">Easy Background Watch</button>
+          <button class="genre-chip">Worth the Hype</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">▶</span>
+        <strong>Ben's Watchlist</strong>
+        <p>A personal collection of movies, shows, and pop culture picks.</p>
+      </div>
+      <div class="footer-meta">
+        <a href="#top" class="back-top">Back to top ↑</a>
+        <p class="copyright">© <span id="year"></span> Ben's Watchlist. All recommendations are personal opinions.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=14"></script>
+</body>
+</html>

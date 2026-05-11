@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pop Culture Picks — Ben's Watchlist</title>
+  <meta name="description" content="Quick-hit pop culture opinions: best villain, best comfort show, most rewatchable movie, and more." />
+
+  <!-- Favicon (inline SVG — gold rounded square with play triangle, matches site brand mark) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%23f0c674'/><stop offset='100%25' stop-color='%23a8782e'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='url(%23g)'/><path d='M11 8L23 16L11 24Z' fill='%231a1408'/></svg>" />
+  <meta name="theme-color" content="#d4a24c" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ben's Watchlist" />
+  <meta property="og:title" content="Pop Culture Picks — Ben's Watchlist" />
+  <meta property="og:description" content="Fast opinions and strong takes — best villain, comfort show, rewatchable movie, and more." />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Pop Culture Picks" />
+  <meta name="twitter:description" content="Fast opinions and strong takes on movies, TV, and pop culture." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=14" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">▶</span>
+        <span class="brand-text">Ben's <em>Watchlist</em></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="Primary">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="watchlist.html" class="nav-link">Watchlist</a>
+        <a href="picks.html" class="nav-link active" aria-current="page">Pop Culture Picks</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-spotlight"></div>
+        <div class="hero-glow glow-a"></div>
+        <div class="hero-glow glow-b"></div>
+        <div class="hero-grid"></div>
+      </div>
+      <div class="container page-hero-inner">
+        <span class="eyebrow reveal">Quick Hits</span>
+        <h1 class="page-title reveal">Pop Culture <span class="text-accent">Picks</span></h1>
+        <p class="page-sub reveal">
+          Fast opinions, strong takes, zero hedging — the categories everyone has an answer for.
+        </p>
+      </div>
+    </section>
+
+    <!-- POP CULTURE CORNER -->
+    <section class="section" id="corner">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">Pop Culture Corner</span>
+          <h2 class="section-title">The Awards</h2>
+          <p class="section-sub">If I had to pick one — and only one — for each.</p>
+        </header>
+
+        <div class="pop-grid">
+          <article class="pop-card reveal">
+            <span class="pop-icon" aria-hidden="true">🃏</span>
+            <span class="pop-label">Best Villain</span>
+            <h3 class="pop-pick">Joker</h3>
+            <p class="pop-note">Chaos with a worldview. Anchors the best superhero movie ever made.</p>
+          </article>
+
+          <article class="pop-card reveal">
+            <span class="pop-icon" aria-hidden="true">🛋️</span>
+            <span class="pop-label">Best Comfort Show</span>
+            <h3 class="pop-pick">The Office</h3>
+            <p class="pop-note">The gold standard. Always rewatchable, no matter the mood.</p>
+          </article>
+
+          <article class="pop-card reveal">
+            <span class="pop-icon" aria-hidden="true">🔁</span>
+            <span class="pop-label">Most Rewatchable Movie</span>
+            <h3 class="pop-pick">Step Brothers</h3>
+            <p class="pop-note">Quote it, laugh at it, hit play again. Somehow never gets old.</p>
+          </article>
+
+          <article class="pop-card reveal">
+            <span class="pop-icon" aria-hidden="true">🦇</span>
+            <span class="pop-label">Best Superhero Movie</span>
+            <h3 class="pop-pick">The Dark Knight</h3>
+            <p class="pop-note">A real crime drama that happens to wear a cape. Sets the ceiling.</p>
+          </article>
+
+          <article class="pop-card reveal">
+            <span class="pop-icon" aria-hidden="true">🍿</span>
+            <span class="pop-label">Best Movie Snack</span>
+            <h3 class="pop-pick">Popcorn</h3>
+            <p class="pop-note">A timeless classic. No movie night is complete without it.</p>
+          </article>
+
+          <article class="pop-card reveal">
+            <span class="pop-icon" aria-hidden="true">📼</span>
+            <span class="pop-label">Best Nostalgia Pick</span>
+            <h3 class="pop-pick">Stranger Things</h3>
+            <p class="pop-note">80s soundtrack, throwback vibes, and friends on bikes. Sold.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WATCH NEXT -->
+    <section class="section section-tight" id="watch-next">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">What's the Mood?</span>
+          <h2 class="section-title">Watch Next</h2>
+          <p class="section-sub">Quick recommendations based on what you're in the mood for.</p>
+        </header>
+
+        <div class="mood-grid">
+          <article class="mood-card reveal">
+            <span class="mood-icon" aria-hidden="true">⚡</span>
+            <p class="mood-prompt">When I want something <em>intense</em></p>
+            <h3 class="mood-pick">The Dark Knight</h3>
+          </article>
+          <article class="mood-card reveal">
+            <span class="mood-icon" aria-hidden="true">😂</span>
+            <p class="mood-prompt">When I want something <em>funny</em></p>
+            <h3 class="mood-pick">The Office</h3>
+          </article>
+          <article class="mood-card reveal">
+            <span class="mood-icon" aria-hidden="true">📼</span>
+            <p class="mood-prompt">When I want something <em>nostalgic</em></p>
+            <h3 class="mood-pick">Stranger Things</h3>
+          </article>
+          <article class="mood-card reveal">
+            <span class="mood-icon" aria-hidden="true">🎬</span>
+            <p class="mood-prompt">When I want something <em>cinematic</em></p>
+            <h3 class="mood-pick">Interstellar</h3>
+          </article>
+          <article class="mood-card reveal">
+            <span class="mood-icon" aria-hidden="true">🛋️</span>
+            <p class="mood-prompt">When I want something <em>easy to watch</em></p>
+            <h3 class="mood-pick">Parks and Recreation</h3>
+          </article>
+          <article class="mood-card reveal">
+            <span class="mood-icon" aria-hidden="true">🍿</span>
+            <p class="mood-prompt">When I want a <em>movie night classic</em></p>
+            <h3 class="mood-pick">Step Brothers</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUICK OPINIONS -->
+    <section class="section" id="opinions">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">Hot Takes</span>
+          <h2 class="section-title">Quick Opinions</h2>
+          <p class="section-sub">Short, unfiltered, and probably correct.</p>
+        </header>
+
+        <div class="opinion-grid">
+          <article class="opinion-card reveal">
+            <span class="opinion-q">Sequel that outdid the original?</span>
+            <p class="opinion-a">The Dark Knight. Not even close.</p>
+          </article>
+          <article class="opinion-card reveal">
+            <span class="opinion-q">Most underrated genre?</span>
+            <p class="opinion-a">Sci-fi drama — when it lands, nothing else hits the same.</p>
+          </article>
+          <article class="opinion-card reveal">
+            <span class="opinion-q">Best episode of TV ever?</span>
+            <p class="opinion-a">"Dinner Party" — The Office. No notes.</p>
+          </article>
+          <article class="opinion-card reveal">
+            <span class="opinion-q">Movie I'd defend forever?</span>
+            <p class="opinion-a">Step Brothers. It's smarter than people give it credit for.</p>
+          </article>
+          <article class="opinion-card reveal">
+            <span class="opinion-q">Hill I'll die on?</span>
+            <p class="opinion-a">A great soundtrack can save a mid movie. A bad one can sink a great one.</p>
+          </article>
+          <article class="opinion-card reveal">
+            <span class="opinion-q">Underrated rewatch?</span>
+            <p class="opinion-a">Interstellar — better the second time, when the emotional stuff hits.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">▶</span>
+        <strong>Ben's Watchlist</strong>
+        <p>A personal collection of movies, shows, and pop culture picks.</p>
+      </div>
+      <div class="footer-meta">
+        <a href="#top" class="back-top">Back to top ↑</a>
+        <p class="copyright">© <span id="year"></span> Ben's Watchlist. All recommendations are personal opinions.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=14"></script>
+</body>
+</html>

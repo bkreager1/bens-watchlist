@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Ben's Watchlist</title>
+  <meta name="description" content="This page didn't make the final cut." />
+
+  <!-- Favicon (inline SVG — gold rounded square with play triangle) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%23f0c674'/><stop offset='100%25' stop-color='%23a8782e'/></linearGradient></defs><rect width='32' height='32' rx='8' fill='url(%23g)'/><path d='M11 8L23 16L11 24Z' fill='%231a1408'/></svg>" />
+  <meta name="theme-color" content="#d4a24c" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=14" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">▶</span>
+        <span class="brand-text">Ben's <em>Watchlist</em></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="Primary">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="watchlist.html" class="nav-link">Watchlist</a>
+        <a href="picks.html" class="nav-link">Pop Culture Picks</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero notfound-hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-spotlight"></div>
+        <div class="hero-glow glow-a"></div>
+        <div class="hero-glow glow-b"></div>
+        <div class="hero-grid"></div>
+      </div>
+      <div class="container page-hero-inner">
+        <span class="eyebrow reveal">Cut Scene</span>
+        <h1 class="notfound-code reveal"><span class="text-accent">4</span><span class="notfound-zero">0</span><span class="text-accent">4</span></h1>
+        <p class="page-sub reveal">This page didn't make the final cut. Let's get you back to something worth watching.</p>
+        <div class="notfound-cta reveal">
+          <a href="index.html" class="btn btn-primary">Back to Home</a>
+          <a href="watchlist.html" class="btn btn-ghost">Browse the Watchlist</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">▶</span>
+        <strong>Ben's Watchlist</strong>
+        <p>A personal collection of movies, shows, and pop culture picks.</p>
+      </div>
+      <div class="footer-meta">
+        <a href="#top" class="back-top">Back to top ↑</a>
+        <p class="copyright">© <span id="year"></span> Ben's Watchlist. All recommendations are personal opinions.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=14"></script>
+</body>
+</html>
