@@ -4,11 +4,14 @@
      1. Footer year
      2. Mobile nav toggle
      3. Sticky header scroll state
-     4. Scroll-reveal (IntersectionObserver)
+     4. Scroll-reveal (reusable IntersectionObserver)
      5. Smooth scroll for in-page hash links
-     6. Pick-card mouse glow
-     7. Genre chip → jump to watchlist filter
-     8. Watchlist filter bar
+     6. Card interactions (mouse glow + optional modal trigger)
+     7. Genre chip → watchlist filter
+     8. Watchlist data load + render + filter + search
+     9. Card detail modal
+    10. Stat counters (hero)
+    11. Scroll progress bar
    ========================================================= */
 
 (function () {
@@ -46,20 +49,20 @@
   }
 
   /* ---------- 4. SCROLL REVEAL ---------- */
-  const revealEls = document.querySelectorAll('.reveal');
-
-  if ('IntersectionObserver' in window && revealEls.length) {
-    const io = new IntersectionObserver(
+  // Observer is created once; observeReveals() can be called any time new
+  // .reveal elements appear (e.g. after the watchlist cards are rendered).
+  let revealObserver = null;
+  if ('IntersectionObserver' in window) {
+    revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry, i) => {
           if (entry.isIntersecting) {
-            // Stagger slightly within a batch for a polished feel
             const delay = Math.min(i * 60, 240);
             entry.target.style.transitionDelay = `${delay}ms`;
             entry.target.classList.add('in-view');
-            io.unobserve(entry.target);
-            // Clear the stagger delay after the reveal animation finishes
-            // so later state changes (e.g. filter toggles) don't inherit it.
+            revealObserver.unobserve(entry.target);
+            // Clear the stagger delay after the reveal completes so later
+            // state changes (e.g. filter toggles) don't inherit it.
             setTimeout(() => {
               entry.target.style.transitionDelay = '';
             }, 900);
@@ -68,11 +71,20 @@
       },
       { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
     );
-    revealEls.forEach((el) => io.observe(el));
-  } else {
-    // Fallback: no IO support — just show everything
-    revealEls.forEach((el) => el.classList.add('in-view'));
   }
+
+  function observeReveals(elements) {
+    if (!elements || !elements.length) return;
+    if (revealObserver) {
+      elements.forEach((el) => revealObserver.observe(el));
+    } else {
+      // Fallback: no IO support — just show them
+      elements.forEach((el) => el.classList.add('in-view'));
+    }
+  }
+
+  // Observe initial reveals (heroes, section heads, etc.)
+  observeReveals(document.querySelectorAll('.reveal'));
 
   /* ---------- 5. SMOOTH SCROLL FOR HASH LINKS ---------- */
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
@@ -90,20 +102,37 @@
     });
   });
 
-  /* ---------- 6. PICK-CARD MOUSE GLOW ---------- */
-  document.querySelectorAll('.pick-card').forEach((card) => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const mx = ((e.clientX - rect.left) / rect.width) * 100;
-      const my = ((e.clientY - rect.top) / rect.height) * 100;
-      card.style.setProperty('--mx', `${mx}%`);
-      card.style.setProperty('--my', `${my}%`);
+  /* ---------- 6. CARD INTERACTIONS ---------- */
+  // Attaches mouse-glow on all cards, plus an optional click/keyboard
+  // handler that opens the modal (used on the watchlist).
+  function attachCardInteractions(cardElements, options) {
+    const opts = options || {};
+    cardElements.forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const mx = ((e.clientX - rect.left) / rect.width) * 100;
+        const my = ((e.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty('--mx', `${mx}%`);
+        card.style.setProperty('--my', `${my}%`);
+      });
+
+      if (opts.clickable) {
+        card.addEventListener('click', () => openModalForCard(card));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModalForCard(card);
+          }
+        });
+      }
     });
-  });
+  }
+
+  // Pre-existing cards (home page featured set) get mouse glow only.
+  attachCardInteractions(document.querySelectorAll('.pick-card'));
 
   /* ---------- 7. GENRE CHIP → WATCHLIST FILTER ---------- */
-  // Map chip label to a filter tag (only those wired to the filter bar).
-  // Pick Your Vibe → mood-based filter tags (separate from genre filters in the bar).
+  // Pick Your Vibe → mood-based filter tags.
   const chipMap = {
     'Comedy Night': 'mood-comedy',
     'Something Intense': 'mood-intense',
@@ -134,23 +163,84 @@
     });
   });
 
-  /* ---------- 8. WATCHLIST FILTER + SEARCH ---------- */
+  /* ---------- 8. WATCHLIST LOAD + RENDER + FILTER + SEARCH ---------- */
+  const watchlistGrid = document.getElementById('watchlistGrid');
   const filterBtns = document.querySelectorAll('.filter-btn');
-  const cards = document.querySelectorAll('#watchlistGrid .pick-card');
   const countEl = document.getElementById('resultCount');
   const emptyState = document.getElementById('emptyState');
   const searchInput = document.getElementById('watchlistSearch');
-  const watchlistGrid = document.getElementById('watchlistGrid');
 
+  let watchlistData = [];
+  let cards = []; // populated after render
   let activeTag = 'all';
   let activeQuery = '';
+
+  // Render a numeric rating as stars (e.g. 4.5 → "★★★★½").
+  function renderStars(rating) {
+    const full = Math.floor(rating);
+    const half = rating - full >= 0.5;
+    return '★'.repeat(full) + (half ? '½' : '');
+  }
+
+  // Defensive HTML escape for any field interpolated into a template string.
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function renderCards(grid, data) {
+    const html = data
+      .map((card) => {
+        const tagsAttr = escapeHtml(card.tags.join(' '));
+        const badges = card.genres
+          .map((g) => `<span class="badge">${escapeHtml(g)}</span>`)
+          .join('');
+        const stars = renderStars(card.rating);
+        const ariaLabel = escapeHtml(
+          `${card.title}, ${card.type}. Press Enter for details.`
+        );
+        return `
+          <article class="pick-card reveal"
+                   data-tags="${tagsAttr}"
+                   data-id="${escapeHtml(card.id)}"
+                   role="button"
+                   tabindex="0"
+                   aria-label="${ariaLabel}">
+            <div class="pick-card-glow" aria-hidden="true"></div>
+            <div class="pick-card-head">
+              <span class="type-tag">${escapeHtml(card.type)}</span>
+              <span class="rating" aria-label="Rated ${card.rating} out of 5">${stars}</span>
+            </div>
+            <h3 class="pick-title">${escapeHtml(card.title)}</h3>
+            <div class="badges">${badges}</div>
+            <p class="pick-desc">${escapeHtml(card.description)}</p>
+            <div class="best-for">
+              <span class="best-for-label">Best for</span>
+              <span class="best-for-text">${escapeHtml(card.bestFor)}</span>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+    grid.innerHTML = html;
+  }
+
+  // Card click → modal. Looks up the card data by id and opens the modal.
+  function openModalForCard(cardEl) {
+    const id = cardEl.dataset.id;
+    const cardData = watchlistData.find((c) => c.id === id);
+    if (cardData) openModal(cardData, cardEl);
+  }
 
   // Re-fires the slide-up entrance animation on each currently visible card,
   // staggered by visible-position so middle-of-grid gaps don't break the cascade.
   function triggerFilterAnimation() {
-    if (!watchlistGrid) return;
+    if (!watchlistGrid || !cards.length) return;
     cards.forEach((card) => card.classList.remove('is-entering'));
-    // Force reflow so re-adding the class restarts the animation
     void watchlistGrid.offsetWidth;
     let i = 0;
     cards.forEach((card) => {
@@ -162,7 +252,8 @@
   }
 
   // Combined filter: applies the active tag AND search query together.
-  function applyFilter(opts = {}) {
+  function applyFilter(opts) {
+    opts = opts || {};
     if (typeof opts === 'string') opts = { tag: opts };
     if (opts.tag !== undefined) activeTag = opts.tag;
     if (opts.query !== undefined) activeQuery = opts.query;
@@ -199,7 +290,27 @@
     if (opts.animate) triggerFilterAnimation();
   }
 
-  if (filterBtns.length && cards.length) {
+  async function loadAndInitWatchlist() {
+    if (!watchlistGrid) return; // Not on the watchlist page
+
+    try {
+      const response = await fetch('watchlist.json', { cache: 'no-cache' });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      watchlistData = await response.json();
+    } catch (err) {
+      console.error('Failed to load watchlist:', err);
+      watchlistGrid.innerHTML =
+        '<p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 40px;">' +
+        'Could not load the watchlist. Refresh to try again.</p>';
+      return;
+    }
+
+    renderCards(watchlistGrid, watchlistData);
+    cards = watchlistGrid.querySelectorAll('.pick-card');
+
+    attachCardInteractions(cards, { clickable: true });
+    observeReveals(cards);
+
     filterBtns.forEach((btn) => {
       btn.addEventListener('click', () =>
         applyFilter({ tag: btn.dataset.filter, animate: true })
@@ -207,20 +318,108 @@
     });
 
     if (searchInput) {
-      // No animation on each keystroke — would feel laggy. Just snap-filter.
       searchInput.addEventListener('input', (e) => {
         applyFilter({ query: e.target.value });
       });
     }
 
-    // Honor a deep-link from the home page (e.g. #filter=comedy) — no animation
-    // on initial load; the scroll-reveal handles entrance.
-    const hashMatch = window.location.hash.match(/^#filter=([a-z]+)/i);
+    // Honor a deep-link from the home page (e.g. #filter=mood-comedy)
+    const hashMatch = window.location.hash.match(/^#filter=([a-z-]+)/i);
     const initial = hashMatch ? hashMatch[1].toLowerCase() : 'all';
     applyFilter({ tag: initial });
   }
 
-  /* ---------- 9. STAT COUNTERS (hero) ---------- */
+  loadAndInitWatchlist();
+
+  /* ---------- 9. CARD DETAIL MODAL ---------- */
+  const modal = document.getElementById('cardModal');
+  let lastFocusedCard = null;
+
+  function setModalText(id, text) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  }
+
+  function openModal(cardData, triggeringEl) {
+    if (!modal) return;
+    lastFocusedCard = triggeringEl || null;
+
+    setModalText('modalType', cardData.type);
+    const ratingEl = document.getElementById('modalRating');
+    if (ratingEl) {
+      ratingEl.textContent = renderStars(cardData.rating);
+      ratingEl.setAttribute('aria-label', `Rated ${cardData.rating} out of 5`);
+    }
+    setModalText('modalTitle', cardData.title);
+    setModalText(
+      'modalMeta',
+      cardData.creator
+        ? `${cardData.year} · ${cardData.creator}`
+        : `${cardData.year}`
+    );
+    const badgesEl = document.getElementById('modalBadges');
+    if (badgesEl) {
+      badgesEl.innerHTML = cardData.genres
+        .map((g) => `<span class="badge">${escapeHtml(g)}</span>`)
+        .join('');
+    }
+    setModalText('modalReview', cardData.longReview || cardData.description);
+    setModalText('modalBestFor', cardData.bestFor);
+
+    modal.hidden = false;
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+
+    // Reset panel scroll position so each open starts at the top
+    const panel = modal.querySelector('.modal-panel');
+    if (panel) panel.scrollTop = 0;
+
+    const closeBtn = modal.querySelector('.modal-close');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeModal() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    if (lastFocusedCard) {
+      lastFocusedCard.focus();
+      lastFocusedCard = null;
+    }
+  }
+
+  if (modal) {
+    modal.querySelectorAll('[data-modal-close]').forEach((el) => {
+      el.addEventListener('click', closeModal);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal.hidden) closeModal();
+    });
+    // Simple focus trap: with only the close button focusable inside the
+    // modal, Tab/Shift+Tab keeps focus on it.
+    modal.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const focusable = modal.querySelectorAll(
+        'button:not([tabindex="-1"]):not([disabled])'
+      );
+      if (focusable.length === 0) {
+        e.preventDefault();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+  }
+
+  /* ---------- 10. STAT COUNTERS (hero) ---------- */
   function animateCounter(el) {
     const target = parseFloat(el.dataset.count);
     if (Number.isNaN(target)) return;
@@ -229,7 +428,7 @@
     const start = performance.now();
     function tick(now) {
       const t = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - t, 3); // ease-out cubic
+      const eased = 1 - Math.pow(1 - t, 3);
       const value = Math.floor(eased * target);
       el.textContent = value + suffix;
       if (t < 1) requestAnimationFrame(tick);
@@ -252,13 +451,12 @@
       { threshold: 0.4 }
     );
     counterEls.forEach((el) => {
-      // Show 0 immediately so the animation starts from 0 instead of the final value
       el.textContent = '0' + (el.dataset.suffix || '');
       counterIO.observe(el);
     });
   }
 
-  /* ---------- 10. SCROLL PROGRESS BAR ---------- */
+  /* ---------- 11. SCROLL PROGRESS BAR ---------- */
   const progressBar = document.createElement('div');
   progressBar.className = 'scroll-progress';
   progressBar.setAttribute('aria-hidden', 'true');
