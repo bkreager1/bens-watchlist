@@ -175,11 +175,11 @@
   let activeTag = 'all';
   let activeQuery = '';
 
-  // Render a numeric rating as stars (e.g. 4.5 → "★★★★½").
+  // Render a numeric rating as HTML: a track of five outline stars with a
+  // gold-filled overlay clipped to the correct width. 4.5 → 4½ filled stars.
   function renderStars(rating) {
-    const full = Math.floor(rating);
-    const half = rating - full >= 0.5;
-    return '★'.repeat(full) + (half ? '½' : '');
+    const pct = Math.max(0, Math.min(5, Number(rating) || 0)) * 20;
+    return `<span class="stars" aria-hidden="true"><span class="stars-fill" style="width: ${pct}%"></span></span>`;
   }
 
   // Defensive HTML escape for any field interpolated into a template string.
@@ -347,7 +347,7 @@
     setModalText('modalType', cardData.type);
     const ratingEl = document.getElementById('modalRating');
     if (ratingEl) {
-      ratingEl.textContent = renderStars(cardData.rating);
+      ratingEl.innerHTML = renderStars(cardData.rating);
       ratingEl.setAttribute('aria-label', `Rated ${cardData.rating} out of 5`);
     }
     setModalText('modalTitle', cardData.title);

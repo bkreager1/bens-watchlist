@@ -688,6 +688,36 @@ p { margin: 0; }
   text-shadow: 0 0 12px rgba(240, 198, 116, 0.4);
 }
 
+/* Star rating — outline track with a gold-filled overlay clipped to the
+   correct width, so half-ratings render as a half-filled star instead
+   of "★★★★½". */
+.stars {
+  display: inline-block;
+  position: relative;
+  font-size: 14px;
+  letter-spacing: 1px;
+  line-height: 1;
+  color: rgba(212, 162, 76, 0.25);
+}
+.stars::before {
+  content: "★★★★★";
+  display: inline-block;
+}
+.stars-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--accent-bright);
+  text-shadow: 0 0 12px rgba(240, 198, 116, 0.4);
+}
+.stars-fill::before {
+  content: "★★★★★";
+  display: inline-block;
+}
+
 .pick-title {
   font-size: 1.6rem;
   font-weight: 700;
